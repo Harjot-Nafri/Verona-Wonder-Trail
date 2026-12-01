@@ -38,18 +38,28 @@ window.WT_PERCORSO = (function () {
     o.setAttribute('aria-modal', 'true');
     o.setAttribute('aria-label', 'Percorso della sede');
     document.body.appendChild(o);
+    // se gli stili non sono caricati, niente percorso: non blocchiamo mai lo scorrimento della pagina
+    if (window.getComputedStyle(o).position !== 'fixed') { o.remove(); return null; }
     document.body.style.overflow = 'hidden';
+    var x = el('button', 'pc-x', '✕');
+    x.type = 'button';
+    x.setAttribute('aria-label', 'Chiudi');
+    o._abort = new Promise(function (res) { x.addEventListener('click', function () { close(o); res(); }); });
+    o._x = x;
+    o.appendChild(x);
     requestAnimationFrame(function () { o.classList.add('in'); });
     return o;
   }
   function close(o) {
     o.classList.remove('in');
     document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
     setTimeout(function () { o.remove(); }, 320);
   }
   function page(o, step, steps, tag, title) {
     o.textContent = '';
     o.scrollTop = 0;
+    if (o._x) o.appendChild(o._x);
     var inn = el('div', 'pc-in');
     if (steps) {
       var d = el('div', 'pc-dots');
@@ -326,14 +336,17 @@ window.WT_PERCORSO = (function () {
   async function run(ctx) {
     await ensureCss();
     var o = overlay();
-    try {
-      await intro(o, ctx);
-      var d = await stepWrite(o, ctx);
-      if (d) await stepReceive(o, ctx, d);
-      await stepQuiz(o, ctx);
-      await stepSort(o, ctx);
-    } catch (e) { /* il percorso non deve bloccare lo sblocco */ }
-    close(o);
+    if (o) {
+      var S = function (p) { return Promise.race([p, o._abort.then(function () { throw 'abort'; })]); };
+      try {
+        await S(intro(o, ctx));
+        var d = await S(stepWrite(o, ctx));
+        if (d) await S(stepReceive(o, ctx, d));
+        await S(stepQuiz(o, ctx));
+        await S(stepSort(o, ctx));
+      } catch (e) { /* uscita o errore: il percorso non deve bloccare lo sblocco */ }
+      close(o);
+    }
     if (window.WT_UNLOCK) {
       try { await window.WT_UNLOCK({ nome: ctx.nome, n: ctx.n, total: ctx.total, punti: 20 }); } catch (e) { /* ok */ }
     }
@@ -346,6 +359,7 @@ window.WT_PERCORSO = (function () {
     if (!st || !st.completo || st.finale) return false;
     await ensureCss();
     var o = overlay();
+    if (!o) return false;
     var inn = page(o, 0, 0, 'Album completato', 'Hai trovato tutte le specie');
     inn.appendChild(el('p', null, 'Scegli la specie che ti ha colpito di più: ti chiederemo di lasciarle un ultimo messaggio.'));
     var grid = el('div', 'pc-sp');
