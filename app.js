@@ -71,6 +71,9 @@
     return sede;
   }
 
+  // true = percorso completo dopo il QR; false = solo animazione di sblocco (modalità sicura)
+  var PERCORSO_ON = false;
+
   async function celebrate() {
     if (!lastNew) return;
     var nome = lastNew, id = lastNewId;
@@ -78,7 +81,7 @@
     lastNewId = null;
     var n = Object.keys(unlocked).length;
     try {
-      if (window.WT_PERCORSO && id) {
+      if (PERCORSO_ON && window.WT_PERCORSO && id) {
         await window.WT_PERCORSO.run({ sede: id, nome: nome, n: n, total: sedi.length, contenuti: contenuti });
         if (n >= sedi.length && sedi.length) await window.WT_PERCORSO.finale({ sedi: sedi, contenuti: contenuti });
       } else if (window.WT_UNLOCK) {
