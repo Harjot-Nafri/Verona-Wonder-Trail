@@ -18,6 +18,20 @@ window.WT_PERCORSO = (function () {
     non_autenticato: 'Sessione scaduta. Ricarica la pagina.'
   };
 
+  var cssP = null;
+  function ensureCss() {
+    if (cssP) return cssP;
+    cssP = new Promise(function (res) {
+      var lk = document.createElement('link');
+      lk.rel = 'stylesheet';
+      lk.href = 'percorso.css';
+      lk.onload = lk.onerror = function () { res(); };
+      document.head.appendChild(lk);
+      setTimeout(res, 2500);
+    });
+    return cssP;
+  }
+
   function overlay() {
     var o = el('div', 'pc');
     o.setAttribute('role', 'dialog');
@@ -310,6 +324,7 @@ window.WT_PERCORSO = (function () {
   // ---- percorso completo ----
   // ctx: { sede, nome, n, total, contenuti }
   async function run(ctx) {
+    await ensureCss();
     var o = overlay();
     try {
       await intro(o, ctx);
@@ -329,6 +344,7 @@ window.WT_PERCORSO = (function () {
     var st = null;
     try { var r = await sb().rpc('stato_album'); st = r && r.data; } catch (e) { st = null; }
     if (!st || !st.completo || st.finale) return false;
+    await ensureCss();
     var o = overlay();
     var inn = page(o, 0, 0, 'Album completato', 'Hai trovato tutte le specie');
     inn.appendChild(el('p', null, 'Scegli la specie che ti ha colpito di più: ti chiederemo di lasciarle un ultimo messaggio.'));

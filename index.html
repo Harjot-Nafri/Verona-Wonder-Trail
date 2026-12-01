@@ -14,7 +14,6 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="consent.css">
 <link rel="stylesheet" href="steps.css">
-<link rel="stylesheet" href="percorso.css">
 <script src="i18n-en.js"></script>
 <script src="i18n.js"></script>
 </head>
@@ -35,8 +34,8 @@
 </div>
 
 <h1 class="title">
-<span class="letters" aria-label="Scansiona."><span aria-hidden="true" style="--i:0">S</span><span aria-hidden="true" style="--i:1">C</span><span aria-hidden="true" style="--i:2">A</span><span aria-hidden="true" style="--i:3">N</span><span aria-hidden="true" style="--i:4">S</span><span aria-hidden="true" style="--i:5">I</span><span aria-hidden="true" style="--i:6">O</span><span aria-hidden="true" style="--i:7">N</span><span aria-hidden="true" style="--i:8">A</span><span aria-hidden="true" style="--i:9">.</span></span>
-<span class="letters" aria-label="Scopri."><span aria-hidden="true" style="--i:10">S</span><span aria-hidden="true" style="--i:11">C</span><span aria-hidden="true" style="--i:12">O</span><span aria-hidden="true" style="--i:13">P</span><span aria-hidden="true" style="--i:14">R</span><span aria-hidden="true" style="--i:15">I</span><span aria-hidden="true" style="--i:16">.</span></span>
+<span class="letters" role="img" aria-label="Scansiona."><span aria-hidden="true" style="--i:0">S</span><span aria-hidden="true" style="--i:1">C</span><span aria-hidden="true" style="--i:2">A</span><span aria-hidden="true" style="--i:3">N</span><span aria-hidden="true" style="--i:4">S</span><span aria-hidden="true" style="--i:5">I</span><span aria-hidden="true" style="--i:6">O</span><span aria-hidden="true" style="--i:7">N</span><span aria-hidden="true" style="--i:8">A</span><span aria-hidden="true" style="--i:9">.</span></span>
+<span class="letters" role="img" aria-label="Scopri."><span aria-hidden="true" style="--i:10">S</span><span aria-hidden="true" style="--i:11">C</span><span aria-hidden="true" style="--i:12">O</span><span aria-hidden="true" style="--i:13">P</span><span aria-hidden="true" style="--i:14">R</span><span aria-hidden="true" style="--i:15">I</span><span aria-hidden="true" style="--i:16">.</span></span>
 <span class="script"><span>scrivi.</span></span>
 </h1>
 
@@ -113,7 +112,7 @@
 </nav>
 
 <script src="nav.js"></script>
-<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/leaflet/leaflet.js" defer></script>
 <div class="scan" id="scan" hidden role="dialog" aria-modal="true" aria-label="Scansiona il QR di una sede">
 <video id="scan-video" playsinline muted></video>
 <div class="scan-frame" aria-hidden="true"></div>
@@ -122,10 +121,10 @@
 </div>
 <canvas id="scan-canvas" hidden></canvas>
 
-<script src="vendor/jsQR.js"></script>
-<script src="vendor/supabase.js"></script>
-<script src="config.js"></script>
-<script src="consent.js"></script>
+<script src="vendor/jsQR.js" defer></script>
+<script src="vendor/supabase.js" defer></script>
+<script src="config.js" defer></script>
+<script src="consent.js" defer></script>
 <script src="sblocco.js" defer></script>
 <script src="app.js" defer></script>
 <script src="rifiuti.js" defer></script>
