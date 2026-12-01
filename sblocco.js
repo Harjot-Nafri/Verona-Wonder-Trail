@@ -90,6 +90,8 @@
       btn.addEventListener('click', close);
       document.addEventListener('keydown', onKey);
       requestAnimationFrame(function () { root.classList.add('in'); });
+      at(60, function () { root.classList.add('in'); });
+      at(15000, close);
       btn.focus({ preventScroll: true });
 
       var W = innerWidth, H = stage.clientHeight || innerHeight * .65, top = stage.getBoundingClientRect().top || 0;

@@ -47,11 +47,14 @@ window.WT_PERCORSO = (function () {
     o._abort = new Promise(function (res) { x.addEventListener('click', function () { close(o); res(); }); });
     o._x = x;
     o.appendChild(x);
-    requestAnimationFrame(function () { o.classList.add('in'); });
+    // rete di sicurezza: se per qualsiasi motivo il percorso non è visibile, si chiude da solo
+    setTimeout(function () {
+      if (o.isConnected && !o.classList.contains('out') && parseFloat(window.getComputedStyle(o).opacity) < 0.5) x.click();
+    }, 4000);
     return o;
   }
   function close(o) {
-    o.classList.remove('in');
+    o.classList.add('out');
     document.body.style.overflow = '';
     document.documentElement.style.overflow = '';
     setTimeout(function () { o.remove(); }, 320);

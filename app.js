@@ -72,10 +72,24 @@
   }
 
   // true = percorso completo dopo il QR; false = solo animazione di sblocco (modalità sicura)
-  var PERCORSO_ON = false;
+  var PERCORSO_ON = true;
+
+  // aspetta che la pagina sia caricata e visibile (su iPhone, aperta dal QR, può partire in background)
+  function pageReady() {
+    return new Promise(function (res) {
+      var done = false;
+      function ok() { if (done) return; done = true; res(); }
+      function check() { if (document.readyState === 'complete' && document.visibilityState === 'visible') ok(); }
+      document.addEventListener('visibilitychange', check);
+      window.addEventListener('load', check);
+      check();
+      setTimeout(ok, 5000);
+    });
+  }
 
   async function celebrate() {
     if (!lastNew) return;
+    await pageReady();
     var nome = lastNew, id = lastNewId;
     lastNew = null;
     lastNewId = null;

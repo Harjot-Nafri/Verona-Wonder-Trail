@@ -1,6 +1,7 @@
 /* Percorso dopo il QR: scrivi, ricevi, gioca, sblocca. */
-.pc{position:fixed;inset:0;z-index:1900;overflow-y:auto;color:#fff;font-family:Outfit,system-ui,sans-serif;background:radial-gradient(75% 46% at 8% 6%,rgba(112,34,252,.6),transparent 70%),radial-gradient(70% 44% at 102% 100%,rgba(253,143,50,.35),transparent 70%),#010102;opacity:0;transition:opacity .3s}
-.pc.in{opacity:1}
+.pc{position:fixed;inset:0;z-index:1900;overflow-y:auto;color:#fff;font-family:Outfit,system-ui,sans-serif;background:radial-gradient(75% 46% at 8% 6%,rgba(112,34,252,.6),transparent 70%),radial-gradient(70% 44% at 102% 100%,rgba(253,143,50,.35),transparent 70%),#010102;opacity:1;animation:pcfade .3s ease-out both}
+@keyframes pcfade{from{opacity:0}to{opacity:1}}
+.pc.out{opacity:0;animation:none;transition:opacity .3s}
 .pc-in{max-width:520px;margin:0 auto;padding:22px 20px calc(30px + env(safe-area-inset-bottom));min-height:100%;display:flex;flex-direction:column;gap:14px}
 .pc-dots{display:flex;gap:6px;justify-content:center}
 .pc-dots i{width:26px;height:5px;border-radius:5px;background:rgba(255,255,255,.2)}
